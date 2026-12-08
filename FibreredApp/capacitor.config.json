@@ -3,6 +3,11 @@
  {
   "appId": "com.fibrered.app",
   "appName": "fibrered",
-  "webDir": "dist"
+  "webDir": "dist",
+  "android": { "webContentsDebuggingEnabled": true },
+  "server": {
+    "androidScheme": "http",
+    "cleartext": true
+  }
 }
 

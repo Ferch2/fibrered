@@ -17,7 +17,7 @@ builder.Services.AddControllers().AddJsonOptions(options =>
 
 // UseSnakeCaseNamingConvention viene de EFCore.NamingConventions: es lo que hace que la propiedad
 // CategoriaId termine en la columna categoria_id sin escribir un HasColumnName por cada una.
-builder.Services.AddDbContext<CarpinteriaDbContext>(options => options
+builder.Services.AddDbContext<FibreredDbContext>(options => options
     .UseMySql(connectionString, new MySqlServerVersion(new Version(8, 0, 0)))
     .UseSnakeCaseNamingConvention());
 
@@ -36,7 +36,7 @@ app.UseStaticFiles();
 // nada; es lo mismo que "database update" pero sin el paso aparte.
 if(args.Contains("--migrate", StringComparer.OrdinalIgnoreCase)){
     await using var scope = app.Services.CreateAsyncScope();
-    var db = scope.ServiceProvider.GetRequiredService<CarpinteriaDbContext>();
+    var db = scope.ServiceProvider.GetRequiredService<FibreredDbContext>();
     await db.Database.MigrateAsync();
 }
 
